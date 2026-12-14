@@ -1,0 +1,23 @@
+{
+  "name": "terjemahbuku",
+  "version": "1.0.0",
+  "description": "Penerjemah buku ke Bahasa Indonesia - mendukung EPUB, DOCX, PDF, TXT, MD, HTML, FB2 hingga 1000+ halaman",
+  "type": "module",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "docx": "^9.16.2",
+    "express": "^5.3.0",
+    "jszip": "^3.10.2",
+    "mammoth": "^1.13.1",
+    "multer": "^2.5.0",
+    "pdf-parse": "^2.4.5",
+    "pdfkit": "^0.21.0",
+    "z-ai-web-dev-sdk": "^0.0.18"
+  }
+}

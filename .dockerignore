@@ -1,0 +1,13 @@
+node_modules
+data
+server.log
+.zcode-site
+.zcode-site.json
+.git
+test-data
+scripts
+*.epub
+*.docx
+*.pdf
+Dockerfile
+.dockerignore

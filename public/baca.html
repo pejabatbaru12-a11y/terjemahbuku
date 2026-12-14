@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Membaca — TerjemahBuku</title>
+<meta name="description" content="Baca hasil terjemahan buku dalam tata letak yang rapi dan nyaman.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b4530a'/%3E%3Cpath d='M9 7h9a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H9z' fill='%23faf6ef'/%3E%3Cpath d='M23 7h2v18h-2' fill='%23e8d9c5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="baca.css">
+</head>
+<body class="theme-paper" data-mode="trans">
+
+<header class="rbar">
+  <div class="rbar-left">
+    <button class="ricon" id="btnToc" title="Daftar isi (D)" aria-label="Daftar isi">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+    </button>
+    <a class="ricon" id="btnBack" href="#/" title="Kembali ke panel terjemahan">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </a>
+    <div class="rbar-title">
+      <b id="barTitle">Memuat…</b>
+      <span id="barSub"></span>
+    </div>
+  </div>
+  <div class="rbar-right">
+    <div class="mode-switch" id="modeSwitch" role="tablist" aria-label="Mode baca">
+      <button data-mode="trans" class="active" title="Hanya terjemahan Indonesia">Terjemahan</button>
+      <button data-mode="bi" title="Teks asli + terjemahan">Dwibahasa</button>
+      <button data-mode="orig" title="Teks asli">Asli</button>
+    </div>
+    <div class="rgroup" id="fontGroup">
+      <button class="ricon" id="fontMinus" title="Perkecil huruf">A−</button>
+      <button class="ricon" id="fontPlus" title="Perbesar huruf">A+</button>
+    </div>
+    <div class="rgroup" id="themeGroup">
+      <button class="ricon theme-dot t-paper" data-theme="paper" title="Kertas hangat"></button>
+      <button class="ricon theme-dot t-white" data-theme="white" title="Putih bersih"></button>
+      <button class="ricon theme-dot t-sepia" data-theme="sepia" title="Sepia"></button>
+      <button class="ricon theme-dot t-dark" data-theme="dark" title="Gelap"></button>
+    </div>
+    <button class="ricon" id="btnPrint" title="Cetak / simpan sebagai PDF">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="rlayout">
+  <aside class="rtoc" id="tocPanel" aria-label="Daftar isi buku">
+    <div class="rtoc-head">
+      <span>Daftar Isi</span>
+      <span class="rtoc-prog" id="tocProg"></span>
+    </div>
+    <ol class="rtoc-list" id="tocList"></ol>
+  </aside>
+
+  <main class="rmain">
+    <div class="read-progress" id="readProgress"><div class="read-progress-fill" id="readFill"></div></div>
+
+    <article class="book" id="book">
+      <div class="rloading" id="loading">Membuka buku…</div>
+    </article>
+
+    <nav class="chap-nav" id="chapNav"></nav>
+    <p class="rfoot" id="rFoot"></p>
+  </main>
+</div>
+
+<div class="rtoc-backdrop" id="tocBackdrop" hidden></div>
+
+<script src="baca.js"></script>
+</body>
+</html>

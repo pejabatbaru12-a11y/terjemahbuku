@@ -1,0 +1,28 @@
+# =====================================================================
+# TerjemahBuku — Blueprint Render.com (paket Free, tanpa kartu kredit)
+# ---------------------------------------------------------------------
+# File ini membuat deploy otomatis: Render mengenali environment Node,
+# perintah build, perintah start, dan paket Free tanpa perlu diisi manual.
+#
+# Cara pakai:
+#   1. Unggah seluruh isi folder ini ke repositori GitHub.
+#   2. Buka render.com -> New + -> Blueprint -> pilih repositori -> Apply.
+#
+# Hasil: https://terjemahbuku.onrender.com (nama bisa diganti di Settings).
+# Catatan paket Free: tidur setelah 15 menit tanpa pengunjung (bangun +-1
+# menit) dan penyimpanan tidak permanen — unduh hasil terjemahan segera.
+# =====================================================================
+services:
+  - type: web
+    name: terjemahbuku
+    runtime: node
+    plan: free
+    branch: main
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
