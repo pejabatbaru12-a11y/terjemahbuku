@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TerjemahBuku — Penerjemah Buku ke Bahasa Indonesia</title>
+<meta name="description" content="Terjemahkan buku utuh ke Bahasa Indonesia langsung di peramban Anda. Mendukung EPUB, DOCX, PDF, TXT, Markdown, HTML, dan FB2. Gratis, tanpa server, tanpa kunci API.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b4530a'/%3E%3Cpath d='M9 7h9a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H9z' fill='%23faf6ef'/%3E%3Cpath d='M23 7h2v18h-2' fill='%23e8d9c5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#/">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="26" height="26"><rect width="32" height="32" rx="7" fill="#b4530a"/><path d="M9 7h9a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H9z" fill="#faf6ef"/><path d="M23 7h2v18h-2" fill="#e8d9c5"/></svg>
+    </span>
+    <span class="brand-text">Terjemah<span>Buku</span></span>
+  </a>
+  <nav class="topnav">
+    <a href="#/">Beranda</a>
+    <a href="#/" onclick="scrollToJobs(event)">Riwayat</a>
+    <div class="gw-wrap" id="gwWrap">
+      <button class="ai-status" id="gwStatusBtn" type="button" onclick="openGatewaySettings()" title="Status jalur terjemahan" aria-label="Status jalur terjemahan">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 5h10"/><path d="M9 3v2c0 4.4-1.9 8.4-5 11"/><path d="M6 9c1.6 3.1 4.2 5.5 7 6.4"/>
+          <path d="M13.5 21l4.5-10 4.5 10"/><path d="M15.2 17.5h5.6"/>
+        </svg>
+      </button>
+      <div class="gw-pop" id="gwPopover" role="tooltip">
+        <div class="gw-pop-head">
+          <strong>Jalur Terjemahan</strong>
+          <span class="gw-pop-tag" id="gwPopTag">…</span>
+        </div>
+        <div class="gw-pop-engines" id="gwPopEngines"></div>
+        <div class="gw-pop-chips" id="gwPopChips"></div>
+        <div class="gw-pop-hint">Klik ikon untuk rincian lengkap</div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main id="app">
+
+  <!-- ================= VIEW BERANDA ================= -->
+  <section id="view-home">
+
+    <div class="hero">
+      <div class="hero-book" aria-hidden="true">
+        <div class="hb-shadow"></div>
+        <div class="hb-scene">
+          <div class="hb-book">
+            <div class="hb-back"></div>
+            <div class="hb-pages"></div>
+            <div class="hb-cover"></div>
+          </div>
+        </div>
+      </div>
+      <h1>Terjemahkan buku apa pun<br>ke <em>Bahasa Indonesia</em></h1>
+      <p class="hero-sub">
+        Unggah buku utuh — <strong>EPUB, DOCX, PDF, TXT, Markdown, HTML,</strong> atau <strong>FB2</strong>.
+        <strong>Gratis, tanpa kunci API, tanpa daftar</strong> — semuanya diproses langsung
+        di peramban Anda, buku tidak pernah diunggah ke mana pun.
+      </p>
+      <div class="format-badges" id="formatBadges"></div>
+    </div>
+
+    <div class="config-banner" id="configBanner" hidden>
+      <div class="cb-text">
+        <strong>Jalur terjemahan sedang tidak dapat dihubungi.</strong>
+        <span id="bannerSub">Semua jalur gratis tidak merespons — periksa koneksi internet lalu muat ulang halaman.</span>
+      </div>
+      <button class="btn btn-primary" type="button" onclick="probeRoutes(true)">Periksa Jalur</button>
+    </div>
+
+    <div class="card upload-card tilt" id="uploadCard">
+      <form id="uploadForm">
+        <label class="dropzone" id="dropzone" for="fileInput" tabindex="0">
+          <input type="file" id="fileInput" accept=".epub,.docx,.pdf,.txt,.md,.markdown,.html,.htm,.xhtml,.fb2,.xml" hidden>
+          <svg class="dz-icon" viewBox="0 0 48 48" width="46" height="46" fill="none" aria-hidden="true">
+            <path d="M24 6l10 10h-6v14h-8V16h-6L24 6z" fill="#c8915f"/>
+            <path d="M8 32v6a4 4 0 0 0 4 4h24a4 4 0 0 0 4-4v-6" stroke="#b4530a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="dz-text"><strong>Tarik berkas buku ke sini</strong> atau klik untuk memilih</div>
+          <div class="dz-hint">Maks. 200 MB — .epub .docx .pdf .txt .md .html .fb2</div>
+          <div class="dz-file" id="dzFile" hidden></div>
+        </label>
+
+        <div class="options" id="optionsPanel">
+          <div class="opt-row">
+            <div class="opt-field">
+              <label for="optStyle">Gaya bahasa</label>
+              <select id="optStyle">
+                <option value="alamiah" selected>Alamiah &amp; mengalir (buku umum)</option>
+                <option value="formal">Formal baku (non-fiksi, dokumen)</option>
+                <option value="santai">Santai &amp; komunikatif</option>
+                <option value="sastra">Sastra (fiksi, puitis)</option>
+              </select>
+            </div>
+            <div class="opt-field">
+              <label for="optEngine">Mesin terjemahan</label>
+              <select id="optEngine">
+                <option value="auto" selected>Otomatis — beberapa jalur gratis</option>
+                <option value="google">Google — cepat &amp; ringan</option>
+              </select>
+              <div class="opt-note">Gratis tanpa kunci API — 4 jalur otomatis, berpindah sendiri bila satu jalur terganggu.</div>
+            </div>
+            <div class="opt-field">
+              <label for="optConcurrency">Kecepatan (paralel)</label>
+              <select id="optConcurrency">
+                <option value="2">Hemat — 2 potongan sekaligus</option>
+                <option value="4" selected>Seimbang — 4 potongan sekaligus</option>
+                <option value="6">Cepat — 6 potongan sekaligus</option>
+                <option value="8">Maksimal — 8 potongan sekaligus</option>
+              </select>
+            </div>
+            <div class="opt-field">
+              <label for="optChunk">Ukuran potongan teks</label>
+              <select id="optChunk">
+                <option value="1500">Kecil — kualitas paling konsisten</option>
+                <option value="3000" selected>Sedang (disarankan)</option>
+                <option value="4500">Besar — lebih cepat</option>
+              </select>
+            </div>
+          </div>
+          <div class="opt-field">
+            <label for="optGlossary">Kosakata / istilah khusus <span class="opt-optional">(opsional)</span></label>
+            <textarea id="optGlossary" rows="2" placeholder="Contoh: Nama 'Eragon' jangan diterjemahkan. 'warden' → 'penjaga hutan'. Gunakan 'Anda'."></textarea>
+            <div class="opt-note">Diterapkan otomatis pada hasil terjemahan (penggantian berulang dari awal sampai akhir buku).</div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg" id="uploadBtn" disabled>
+          Siapkan Terjemahan
+        </button>
+        <p class="upload-note" id="uploadNote">Berkas diproses sepenuhnya di peramban Anda — tidak pernah diunggah ke server mana pun.</p>
+        <p class="static-note">⚡ Versi statis GitHub Pages: tidak ada server, tidak ada kartu kredit, tidak ada batas waktu. Progres tersimpan di peramban dan bisa dilanjutkan kapan saja.</p>
+      </form>
+    </div>
+
+    <div class="features">
+      <div class="feature tilt">
+        <div class="feature-icon">🎁</div>
+        <h3>Gratis, tanpa API key</h3>
+        <p>Empat jalur terjemahan gratis tertanam langsung — dipanggil dari peramban Anda, tidak perlu kunci API, tidak perlu mendaftar, tidak ada biaya.</p>
+      </div>
+      <div class="feature tilt">
+        <div class="feature-icon">📚</div>
+        <h3>Utuh, bukan ringkasan</h3>
+        <p>Seluruh isi buku diterjemahkan bagian demi bagian — tidak ada bab yang dilewati, dari halaman pertama hingga terakhir.</p>
+      </div>
+      <div class="feature tilt">
+        <div class="feature-icon">⏸️</div>
+        <h3>Bisa dijeda &amp; dilanjutkan</h3>
+        <p>Buku 1000 halaman butuh waktu? Jeda kapan saja. Progres tersimpan di peramban dan tetap bisa dilanjutkan walau halaman dimuat ulang.</p>
+      </div>
+      <div class="feature tilt">
+        <div class="feature-icon">📖</div>
+        <h3>Rapi &amp; nyaman dibaca</h3>
+        <p>Hasil terjemahan tersusun mengikuti tata letak buku asli: judul bab, kutipan, dan pemisah adegan, lengkap dengan mode baca berdampingan dan ukuran huruf yang bisa diatur.</p>
+      </div>
+      <div class="feature tilt">
+        <div class="feature-icon">⬇️</div>
+        <h3>Unduh sebagai buku</h3>
+        <p>Simpan sebagai EPUB, PDF, DOCX, HTML, atau TXT — dengan halaman judul, daftar isi, dan tipografi buku yang rapi, termasuk versi dwibahasa.</p>
+      </div>
+    </div>
+
+    <div id="jobsSection" class="jobs-section" hidden>
+      <h2 class="section-title">Riwayat Penerjemahan</h2>
+      <div id="jobsList" class="jobs-list"></div>
+    </div>
+  </section>
+
+  <!-- ================= VIEW PEKERJAAN ================= -->
+  <section id="view-job" hidden>
+    <a class="back-link" href="#/">← Kembali ke beranda</a>
+
+    <div class="job-head">
+      <div class="job-head-main">
+        <h1 id="jobTitle">…</h1>
+        <p id="jobMeta" class="job-meta"></p>
+      </div>
+      <div class="job-badges" id="jobBadges"></div>
+    </div>
+
+    <div class="card progress-card" id="progressCard">
+      <div class="progress-top">
+        <div class="progress-label">
+          <span class="status-chip" id="statusChip">…</span>
+          <span id="progressNote" class="progress-note"></span>
+        </div>
+        <div class="progress-pct" id="progressPct">0%</div>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="stats-grid" id="statsGrid"></div>
+      <div class="job-controls" id="jobControls"></div>
+      <div class="live-feed" id="liveFeed" hidden>
+        <div class="live-feed-title">Sedang diterjemahkan <span class="live-dot"></span></div>
+        <div class="feed-list" id="feedList"></div>
+      </div>
+    </div>
+
+    <div class="card reader-card">
+      <div class="reader-head">
+        <div class="tabs" id="readerTabs">
+          <button class="tab active" data-mode="side">Berdampingan</button>
+          <button class="tab" data-mode="trans">Terjemahan</button>
+          <button class="tab" data-mode="orig">Teks Asli</button>
+        </div>
+        <div class="reader-tools">
+          <select id="chapterSelect" title="Pilih bagian/bab"></select>
+          <button class="btn-icon" id="fontMinus" title="Perkecil huruf">A−</button>
+          <button class="btn-icon" id="fontPlus" title="Perbesar huruf">A+</button>
+        </div>
+      </div>
+      <div class="reader-nav">
+        <button class="btn btn-ghost btn-sm" id="prevChunk">← Sebelumnya</button>
+        <span id="chunkLabel">—</span>
+        <button class="btn btn-ghost btn-sm" id="nextChunk">Selanjutnya →</button>
+      </div>
+      <div id="readerBody" class="reader-body"></div>
+    </div>
+
+    <div class="card export-card">
+      <div class="export-head">
+        <h2>Unduh Hasil Terjemahan</h2>
+        <label class="toggle">
+          <input type="checkbox" id="bilingualToggle">
+          <span>Mode dwibahasa <small>(teks asli + terjemahan)</small></span>
+        </label>
+      </div>
+      <div class="export-buttons">
+        <button class="btn export-btn" data-fmt="epub"><span class="ext">EPUB</span>Untuk e-reader</button>
+        <button class="btn export-btn" data-fmt="pdf"><span class="ext">PDF</span>Siap cetak</button>
+        <button class="btn export-btn" data-fmt="docx"><span class="ext">DOCX</span>Microsoft Word</button>
+        <button class="btn export-btn" data-fmt="html"><span class="ext">HTML</span>Halaman web</button>
+        <button class="btn export-btn" data-fmt="txt"><span class="ext">TXT</span>Teks biasa</button>
+      </div>
+      <p class="export-note" id="exportNote">Ekspor memakai bagian yang <em>sudah selesai</em> diterjemahkan — Anda bisa mengunduh kapan saja, bahkan sebelum buku tuntas.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>TerjemahBuku — penerjemah buku ke Bahasa Indonesia. Berkas Anda diproses sepenuhnya di peramban Anda dan tidak dibagikan.</p>
+</footer>
+
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<div class="modal-backdrop" id="aiModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
+    <h2 id="aiModalTitle">Jalur Terjemahan</h2>
+    <p class="ai-status-line" id="aiStatusLine">Memeriksa jalur…</p>
+    <div class="gw-free">Semua jalur gratis tanpa kunci API — dipanggil langsung dari peramban Anda</div>
+    <div class="gw-engines" id="gwEngines"></div>
+    <details class="gw-routes" id="gwRoutes">
+      <summary>
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        Rincian jalur terjemahan — tersembunyi di balik ikon ini
+      </summary>
+      <div id="gwRoutesBody"></div>
+    </details>
+    <div class="modal-actions" style="margin-top:16px">
+      <span class="modal-spacer"></span>
+      <button type="button" class="btn" onclick="closeGatewaySettings()">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<script src="vendor/jszip.min.js"></script>
+<script src="vendor/pdf.min.js"></script>
+<script>if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'vendor/pdf.worker.min.js';</script>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

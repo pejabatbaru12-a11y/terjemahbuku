@@ -5,6 +5,13 @@ Mendukung **EPUB, DOCX, PDF, TXT, MD, HTML, FB2** dan mengekspor hasil ke
 **TXT, DOCX, EPUB, PDF, HTML** — dwibahasa maupun terjemahan saja — dengan tata letak
 yang mengikuti buku aslinya.
 
+> **⚡ Versi GitHub Pages (statis, tanpa server)** — folder [`docs/`](docs/) berisi versi
+> yang berjalan 100% di peramban pengguna: ekstraksi dokumen, terjemahan 4 jalur gratis
+> (dipanggil langsung dari browser, tanpa kunci API), penyimpanan progres di IndexedDB,
+> dan ekspor EPUB/DOCX/PDF/HTML/TXT — semuanya tanpa server. Aktifkan lewat
+> **Settings → Pages → Deploy from branch → main → /docs**.
+> Alamatnya menjadi: `https://<nama-user>.github.io/terjemahbuku/`
+
 ## Keunggulan
 
 - **Gratis, tanpa kunci API** — gateway multi-jalur bawaan dengan pengalihan otomatis
